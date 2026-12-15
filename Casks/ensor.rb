@@ -4,21 +4,21 @@ cask "ensor" do
 
   on_macos do
     on_arm do
-      sha256 "b6f248f92af5abe31c7528006de358d4b81fdf46f6feaf7acba0292e3f23e7ab"
+      sha256 "a67cf8a0965e49b6b903833e0d61ce15dd794fcbeb793b2c2d34f1e8add57635"
       url "https://github.com/Pratyay360/ensor/releases/download/#{version}/ensor_Darwin_arm64.tar.gz"
     end
     on_intel do
-      sha256 "f7133f40eb88de0dae420b7e97a86edcb4a1ebb305f21bb597f3bc33e07f9c1b"
+      sha256 "660b224999b2938c3abb57e92d77ba73d355c2006f49ab3cf6c1d09b7fdd1584"
       url "https://github.com/Pratyay360/ensor/releases/download/#{version}/ensor_Darwin_x86_64.tar.gz"
     end
   end
   on_linux do
     on_arm do
-      sha256 "b0c63225bd619120574427ac49be1f9c1048639219ede03fc76d55b1b5e6b005"
+      sha256 "a56a81587112b0370e81914f1f8a382b1dd672cf5b2f897bd2362e80cf826696"
       url "https://github.com/Pratyay360/ensor/releases/download/#{version}/ensor_Linux_arm64.tar.gz"
     end
     on_intel do
-      sha256 "e716f612654bb9ff67f530b70c3327f722051b7e466b53720e78fae4a1f89297"
+      sha256 "9987e5e344a1f3c7e375a1603a4f1359483eb0d615966ffd61d439ae2d3087f5"
       url "https://github.com/Pratyay360/ensor/releases/download/#{version}/ensor_Linux_x86_64.tar.gz"
     end
   end
@@ -32,10 +32,11 @@ cask "ensor" do
   end
 
   binary "ensor"
+
   generate_completions_from_executable "ensor", "completion",
-    base_name:              "ensor",
+    base_name: "ensor",
     shell_parameter_format: :cobra,
-    shells:                 [:bash, :zsh, :fish]
+    shells: [:bash, :zsh, :fish]
 
   zap :not_required
 end
