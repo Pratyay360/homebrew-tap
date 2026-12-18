@@ -4,3 +4,6 @@
 # Superseded by publish.yml ("Update casks"), which now runs on a schedule.
 # Kept only in case an older branch is checked out.
 # .github/workflows/update.yml
+bottle*
+linkage*
+skipped*
