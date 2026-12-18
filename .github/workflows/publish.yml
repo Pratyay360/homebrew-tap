@@ -92,7 +92,7 @@ jobs:
         run: |
           owner="${GITHUB_REPOSITORY_OWNER,,}"
           cd "$(brew --repository)/Library/Taps/${owner}/homebrew-tap"
-          brew readall --aliases --syntax
+          brew readall --aliases "${owner}/homebrew-tap"
 
       - name: Commit and push
         run: |

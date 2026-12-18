@@ -50,8 +50,8 @@ cask "better-bird-linux" do
 
   zap(
     trash: [
-      "~/.betterbird",
-      "~/.config/betterbird",
+      "$HOME/.betterbird",
+      "$HOME/.config/betterbird",
     ],
   )
 end
