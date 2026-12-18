@@ -1,5 +1,5 @@
 cask "gram-linux" do
-  version "1.2.1"
+  version "3.7.0"
   sha256 :no_check
 
   url "https://codeberg.org/GramEditor/gram/releases/download/#{version}/gram-linux-x86_64-#{version}.tar.gz"

@@ -2,7 +2,7 @@
 #                https://docs.brew.sh/Adding-Software-to-Homebrew#cask-stanzas
 # PLEASE REMOVE ALL GENERATED COMMENTS BEFORE SUBMITTING YOUR PULL REQUEST!
 cask "better-bird-linux" do
-  version "153.4.0esr-bb10"
+  version "153.9.0esr-bb15"
   sha256 :no_check
 
   url "https://www.betterbird.eu/downloads/LinuxArchive/betterbird-#{version}.en-US.linux-x86_64.tar.xz"

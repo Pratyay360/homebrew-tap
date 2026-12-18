@@ -1,7 +1,7 @@
 cask "vscode-linux" do
   arch arm: "arm64", intel: "x64"
 
-  version "1.117.0"
+  version "1.151.0"
   sha256 :no_check
 
   url "https://update.code.visualstudio.com/#{version}/linux-#{arch}/stable"
