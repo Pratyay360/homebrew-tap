@@ -19,6 +19,8 @@ jobs:
   update:
     name: Bump casks and fix style
     runs-on: ubuntu-latest
+    env:
+      HOME: /home/linuxbrew
     container:
       image: ghcr.io/homebrew/brew:main
       options: --user linuxbrew   # brew refuses to run as root
