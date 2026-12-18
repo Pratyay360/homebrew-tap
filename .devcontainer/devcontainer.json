@@ -1,0 +1,6 @@
+
+{
+  "name": "Homebrew",
+  "image": "homebrew/brew:latest",
+  "remoteUser": "linuxbrew"
+}
