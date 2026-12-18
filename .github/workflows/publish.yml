@@ -59,7 +59,7 @@ jobs:
             echo "::group::${cask}"
 
             json="$(brew livecheck --json "${owner}/homebrew-tap/${cask}" 2>/dev/null || true)"
-            read -r version outdated <<<"$(ruby -rjson -e '
+            read -r version outdated <<<"$(brew ruby -rjson -e '
               a = (JSON.parse(STDIN.read) rescue [])
               v = a[0] && a[0]["version"]
               puts "#{v && v["latest"]} #{v && v["outdated"]}"
