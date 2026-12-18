@@ -49,9 +49,20 @@ jobs:
           owner="${GITHUB_REPOSITORY_OWNER,,}"
           tap="${owner}/homebrew-tap"
           dest="$(brew --repository)/Library/Taps/${owner}/homebrew-tap"
+          repo_url="https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
 
-          mkdir -p "$(dirname "$dest")"
-          git clone "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" "$dest"
+          if [ -e "$dest" ]; then
+            if ! git -C "$dest" rev-parse --is-inside-work-tree >/dev/null 2>&1; then
+              echo "::error::Tap path exists but is not a Git repository: ${dest}"
+              exit 1
+            fi
+            git -C "$dest" remote set-url origin "$repo_url"
+            git -C "$dest" fetch origin "$GITHUB_REF"
+            git -C "$dest" merge --ff-only FETCH_HEAD
+          else
+            mkdir -p "$(dirname "$dest")"
+            git clone "$repo_url" "$dest"
+          fi
 
           git -C "$dest" config user.name "github-actions[bot]"
           git -C "$dest" config user.email "41898282+github-actions[bot]@users.noreply.github.com"
