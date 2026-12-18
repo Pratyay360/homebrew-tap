@@ -24,11 +24,19 @@ jobs:
           token: ${{ github.token }}
 
       - name: Cache Homebrew Bundler RubyGems
-        uses: actions/cache@v6
+        uses: actions/cache@main
         with:
           path: ${{ steps.set-up-homebrew.outputs.gems-path }}
           key: ${{ runner.os }}-rubygems-${{ steps.set-up-homebrew.outputs.gems-hash }}
           restore-keys: ${{ runner.os }}-rubygems-
+
+      - name: Cache Homebrew downloads
+        uses: actions/cache@main
+        with:
+          path: /home/linuxbrew/.cache/Homebrew/downloads
+          key: ${{ runner.os }}-${{ runner.arch }}-homebrew-downloads-${{ github.run_id }}
+          restore-keys: |
+            ${{ runner.os }}-${{ runner.arch }}-homebrew-downloads-
 
       # This tap ships casks only, so tap syntax and audit checks apply.
       # Exclude token_conflicts from brew audit because cask 'forgit' shares a name with core formula 'forgit'.
