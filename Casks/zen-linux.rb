@@ -1,7 +1,7 @@
 cask "zen-linux" do
   arch(arm: "aarch64", intel: "x86_64")
 
-  version "1.27.1b"
+  version "1.28b"
   sha256 :no_check
 
   url "https://github.com/zen-browser/desktop/releases/download/#{version}/zen.linux-#{arch}.tar.xz"
