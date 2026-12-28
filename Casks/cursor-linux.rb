@@ -2,7 +2,7 @@ cask "cursor-linux" do
   arch arm: "arm64", intel: "x64"
   file_arch = on_arch_conditional(arm: "aarch64", intel: "x86_64")
 
-  version "3.36.4,5bc9968f8fd296fb222e9752a5194c9ae05aa76c"
+  version "3.36.16,8e1f540a5e4b70ab51906d5d002d36fe642e5d47"
   sha256 :no_check
 
   url "https://downloads.cursor.com/production/#{version.csv.second}/linux/#{arch}/Cursor-#{version.csv.first}-#{file_arch}.AppImage"
