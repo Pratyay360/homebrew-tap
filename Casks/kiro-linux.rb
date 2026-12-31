@@ -1,5 +1,5 @@
 cask "kiro-linux" do
-  version "1.7.115"
+  version "1.7.124"
   sha256 :no_check
 
   url "https://prod.download.desktop.kiro.dev/releases/stable/linux-x64/signed/#{version}/tar/kiro-ide-#{version}-stable-linux-x64.tar.gz"
